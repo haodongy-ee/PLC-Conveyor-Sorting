@@ -1,0 +1,14 @@
+# CODESYS generated and local files
+*.opt
+*.precompilecache
+*.compileinfo
+*.bootinfo
+*.bootinfo_guids
+*.simulation.*
+*.~u
+*.bak
+*.project~
+*.project.bak
+__pycache__/
+.DS_Store
+Thumbs.db
