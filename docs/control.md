@@ -1,47 +1,47 @@
-# 变量与控制说明
+# Variables and Control Logic
 
-## 输入与操作
+## Inputs and operator controls
 
-| 变量 | 含义 |
+| Variable | Meaning |
 |---|---|
-| StartPB / StopPB | 启动 / 停止，TRUE 表示按下 |
-| FaultResetPB | 故障复位按钮 |
-| ResetCountPB | 三个接收计数器的清零按钮 |
-| EntrySensor | 入口检测 |
-| HeightSensor | TRUE 为高箱，FALSE 为低箱 |
-| SortSensor | 箱子位于分拣位置 |
-| ExitSensor | 出料检测 |
+| StartPB / StopPB | Start / stop buttons; TRUE means pressed |
+| FaultResetPB | Fault reset button |
+| ResetCountPB | Reset all three admission counters |
+| EntrySensor | Box detected at entry |
+| HeightSensor | TRUE: high box; FALSE: low box |
+| SortSensor | Box at the sorting position |
+| ExitSensor | Discharge confirmation |
 
-## 状态、计数与输出
+## States, counters, and outputs
 
-| 变量 | 含义 |
+| Variable | Meaning |
 |---|---|
-| MotorRun | 电机运行指令 |
-| EntryPulse | EntryEdge（R_TRIG）产生的一个扫描周期脉冲 |
-| AcceptedEntry | 满足接收条件的入口脉冲 |
-| BoxInTransit | 已接收且尚未出料的箱子 |
-| CurrentBoxHigh | 入料时锁存的类别 |
-| EntryCount / HighCount / LowCount | 总接收数 / 高箱数 / 低箱数，WORD |
-| SortHigh / SortLow | 高箱 / 低箱分拣输出 |
-| TransitElapsed | TON 计时值，界面显示分:秒 |
-| TransitTimeout | TON 达到 T#60s |
-| FaultActive | 锁存故障 |
-| ResetReady | 满足复位条件 |
+| MotorRun | Motor run command |
+| EntryPulse | One-scan pulse from EntryEdge (R_TRIG) |
+| AcceptedEntry | Entry pulse that satisfies the admission conditions |
+| BoxInTransit | A box has been accepted and has not yet exited |
+| CurrentBoxHigh | Height class captured at admission |
+| EntryCount / HighCount / LowCount | Total / high / low admission counts; WORD |
+| SortHigh / SortLow | High / low sorting output |
+| TransitElapsed | TON elapsed time; displayed as minutes:seconds |
+| TransitTimeout | TON has reached T#60s |
+| FaultActive | Latched fault state |
+| ResetReady | Fault reset conditions are satisfied |
 
-## 接收条件
+## Admission logic
 
 `AcceptedEntry = MotorRun AND EntryPulse AND NOT BoxInTransit AND NOT FaultActive AND NOT FaultResetPB AND NOT SortSensor AND NOT ExitSensor`
 
-入口 R_TRIG 持续执行，只有 FALSE→TRUE 产生脉冲。忙碌期间被拒收的入口不会排队；必须在空闲后重新产生入口上升沿。
+The entry R_TRIG executes continuously. Only a FALSE-to-TRUE transition produces an entry pulse. Entry events rejected while busy are not queued; a new rising edge is required once the system is ready.
 
-`CurrentBoxHigh` 使用 S/R 线圈记录类别，普通线圈无法在入口脉冲消失后保持。
+Set/reset coils retain CurrentBoxHigh after the admission pulse ends. An ordinary coil would not retain this classification.
 
-## 报警与复位
+## Alarm and recovery
 
-计时器输入为 BoxInTransit，PT 为 T#60s，普通停止不会暂停计时。超时置位 FaultActive；电机联锁在随后扫描生效，分拣输出也被故障联锁关闭。
+The transit timer input is BoxInTransit, with PT set to T#60s. An ordinary motor stop does not pause the timer. A timeout sets FaultActive; the motor interlock takes effect on the following scan, and fault interlocks disable the sorting outputs.
 
 `ResetReady = FaultResetPB AND NOT MotorRun AND NOT StartPB AND NOT EntrySensor AND NOT SortSensor AND NOT ExitSensor`
 
-HeightSensor 不参与复位许可。ResetReady 清除 BoxInTransit 和 FaultActive；复位完成后的下一扫描，TON 输入为 FALSE，计时归零。复位期间电机不能启动。
+HeightSensor does not participate in the reset permissive. ResetReady clears BoxInTransit and FaultActive. On the next scan, the TON input is FALSE and elapsed time resets. The motor cannot start while the reset button is held.
 
-HMI 顶部显示运行/故障状态，底部显示当前超时报警与处理提示；当前版本没有历史报警日志。
+The HMI shows motor/fault status at the top and the current timeout alarm with recovery guidance at the bottom. This version does not include a historical alarm log.

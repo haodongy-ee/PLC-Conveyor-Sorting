@@ -1,24 +1,33 @@
-# 仿真测试记录
+# Simulation Test Results
 
-测试日期：2026-11-29。环境：CODESYS V3.5 SP22 Patch 4 内置仿真。以下结果来自本项目开发过程中的在线变量测试及 HMI 按钮操作，不是实体设备测试或自动化持续集成结果。
+Test date: 2026-11-29. Environment: built-in simulation in CODESYS V3.5 SP22 Patch 4. These observations were recorded during online variable testing and HMI operation. They are not physical commissioning results or automated CI results.
 
-| 场景 | 观察结果 | 结果 |
+| Scenario | Observed behavior | Result |
 |---|---|---|
-| 启动和停止 | 电机运行指示随按钮变化，启停自锁正常 | 通过 |
-| 入口保持 TRUE | 上升沿计数后不持续增加 | 通过 |
-| 高箱接收 | 总数、高箱数增加，类别被保存 | 通过 |
-| 低箱接收 | 总数、低箱数增加 | 通过 |
-| 高箱分拣 | 到位后仅高箱通道激活 | 通过 |
-| 低箱分拣 | 到位后仅低箱通道激活 | 通过 |
-| 出料确认 | 在途状态清除，计时归零 | 通过 |
-| 计数清零 | 三个计数同时归零 | 通过 |
-| 模拟输入清除 | 四个模拟传感器回到 FALSE | 通过 |
-| 60 秒未出料 | 故障锁存，电机停止，分拣输出关闭 | 通过 |
-| 报警期间启动 | 电机不启动 | 通过 |
-| 输入未清空时复位 | 报警保持 | 通过 |
-| 清空输入后复位 | 故障与在途状态清除，电机保持停止 | 通过 |
-| 时间显示一分钟边界 | 显示 01:00，不回绕为 00 秒 | 通过 |
+| Start and stop | Motor indication follows commands; seal-in works | Pass |
+| Entry input held TRUE | No repeated counting after the rising edge | Pass |
+| High-box admission | Total and high counts increase; classification is retained | Pass |
+| Low-box admission | Total and low counts increase | Pass |
+| High-box sorting | Only the high route activates at the sorting position | Pass |
+| Low-box sorting | Only the low route activates at the sorting position | Pass |
+| Exit confirmation | In-transit state clears and elapsed time resets | Pass |
+| Count reset | All three counters reset together | Pass |
+| Clear simulated inputs | All four simulated sensors return to FALSE | Pass |
+| No exit within 60 seconds | Fault latches, motor stops, sorting outputs turn off | Pass |
+| Start during fault | Motor remains stopped | Pass |
+| Reset with entry input active | Fault remains active | Pass |
+| Reset after clearing inputs | Fault and tracking clear; motor remains stopped | Pass |
+| One-minute display boundary | Time reads 01:00 instead of wrapping to 00 seconds | Pass |
 
-结束状态：电机停止，模拟传感器 FALSE，报警清除，三个计数为 0。
+Final test state: motor stopped, simulated sensors FALSE, alarm cleared, and all three counts zero.
 
-尚未验证：实体 I/O、电机和分拣机构响应、多箱并行、真实传感器延迟及抖动、计数溢出与长期连续运行。
+Not yet validated: physical I/O, motor and actuator response, simultaneous boxes, real sensor delays and bounce, counter overflow, and long-duration operation.
+
+## English localization verification
+
+- All HMI labels and alarm guidance translated to English; runtime layout checked.
+- PLC variable comments translated without changing declarations.
+- Exported ladder implementation compared with the previous version: unchanged.
+- English project compiled and loaded in simulation with zero errors and zero warnings.
+- Start and Stop controls checked again after localization: pass.
+- The functional test results above remain the baseline; the complete timeout sequence was not repeated for this text-only change.

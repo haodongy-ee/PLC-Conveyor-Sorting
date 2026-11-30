@@ -1,36 +1,38 @@
-# 操作演示
+# Operation and Demonstration Guide
 
-## 初始准备
+## Initial preparation
 
-应用程序处于运行状态后，点击“清除模拟传感器”，点击“停止”，再点击“故障复位”和“计数清零”。电机状态应为停止，计数为 0，在途用时为 00:00。
+With the application running, clear all simulated sensors, press Stop, then press Fault Reset and Reset Counts. The motor should be stopped, all counts should be zero, and elapsed transit time should read 00:00.
 
-## 高箱
+The instructions below refer to the control functions. Operator buttons are momentary; simulated sensor buttons toggle their inputs.
 
-1. 点击“启动”，运行指示变绿。
-2. 点击“高箱检测”，使 HeightSensor 为 TRUE。
-3. 点击“入口检测”，产生入口上升沿。总数和高箱数各加 1，在途指示亮起。
-4. 点击“清除模拟传感器”。高箱类别仍保持。
-5. 点击“分拣到位”。高箱通道亮起，低箱通道保持关闭。
-6. 再次点击“分拣到位”释放，然后点击“出料检测”。在途状态消失，计时归零。
-7. 点击“清除模拟传感器”，为下一箱准备。
+## High-box sorting
 
-## 低箱
+1. Press Start. The motor running indicator turns green.
+2. Enable the high-box sensor so HeightSensor is TRUE.
+3. Enable the entry sensor to generate a rising edge. Total and high-box counts each increase by one, and the in-transit indicator activates.
+4. Clear simulated sensors. The stored high-box classification remains unchanged.
+5. Enable the sorting-position sensor. Only the high-box route activates.
+6. Disable the sorting-position sensor, then enable the exit sensor. The in-transit state clears and elapsed time returns to zero.
+7. Clear simulated sensors before admitting the next box.
 
-保持“高箱检测”为关闭，重复高箱流程的入口、分拣和出料步骤。总数和低箱数各加 1，分拣时只激活低箱通道。
+## Low-box sorting
 
-## 超时报警
+Keep HeightSensor FALSE and repeat the entry, sorting, and exit sequence above. Total and low-box counts each increase by one. Only the low-box route activates at the sorting position.
 
-1. 电机启动后触发一次入口检测，然后清除模拟传感器。
-2. 不触发出料，等待在途计时达到 01:00。
-3. 确认故障指示和红色报警提示亮起，电机与分拣输出关闭。
-4. 点击“启动”不能解除故障。
-5. 使入口检测为 TRUE 时点击“故障复位”，故障应仍保持。
-6. 点击“清除模拟传感器”，再点击“故障复位”。报警和在途状态清除，电机保持停止。
-7. 重新点击“启动”才继续运行。
+## Transit timeout
 
-## 其他验证
+1. Start the motor, trigger one entry event, and clear simulated sensors.
+2. Do not trigger the exit sensor. Wait until elapsed transit time reaches 01:00.
+3. Confirm that the fault indicator and alarm banner activate, the motor stops, and sorting outputs are disabled.
+4. Press Start. The fault must prevent the motor from restarting.
+5. Enable the entry sensor and press Fault Reset. The fault must remain active.
+6. Clear simulated sensors and press Fault Reset again. The fault and in-transit state clear, while the motor remains stopped.
+7. Press Start to resume operation.
 
-- 入口一直保持 TRUE 时，计数只增加一次。
-- 已有箱子在途时，不接受第二次入口脉冲。
-- 点击“计数清零”同时清除总数、高箱数、低箱数。
-- 清除模拟传感器不会取消在途状态；应通过出料检测或符合条件的复位清除。
+## Additional checks
+
+- Holding EntrySensor TRUE increments the counters only once.
+- A second entry pulse is rejected while a box is already in transit.
+- Reset Counts clears the total, high-box, and low-box counters together.
+- Clearing simulated sensors does not cancel tracking. Use exit confirmation or a permitted reset to clear the in-transit state.
