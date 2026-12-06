@@ -1,0 +1,15 @@
+Signal,Direction,IEC type,Meaning,Physical address
+StartPB,Input,BOOL,Start command - rising edge required,Unassigned
+StopPB,Input,BOOL,Stop command,Unassigned
+FaultResetPB,Input,BOOL,Cancel queued boxes and reset fault when permitted,Unassigned
+ResetCountPB,Input,BOOL,Reset statistics while stopped and empty,Unassigned
+EntrySensor,Input,BOOL,Distinct rising edge per arriving box,Unassigned
+HeightSensor,Input,BOOL,TRUE high box - sampled at entry,Unassigned
+SortSensor,Input,BOOL,Distinct rising edge at sorting position,Unassigned
+ExitSensor,Input,BOOL,Distinct rising edge on the common exit path,Unassigned
+ActuatorDone,Input,BOOL,Stroke feedback - clear before next stroke,Unassigned
+MotorRun,Output,BOOL,Conveyor motor run command,Unassigned
+SortHigh,Output,BOOL,High-box route actuator command,Unassigned
+SortLow,Output,BOOL,Low-box route actuator command,Unassigned
+FaultActive,Status,BOOL,Latched fault indication,Unassigned
+FaultCode,Status,UINT,First-cause alarm code,Not a physical I/O

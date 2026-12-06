@@ -1,6 +1,25 @@
 # PLC Conveyor Sorting System
 
-A CODESYS ladder-logic project for automated high/low box sorting, with single-box tracking, a native 2D operator interface, and latched transit-timeout alarms.
+A CODESYS simulation project for automated high/low box sorting. V2 includes eight-box FIFO tracking, timed actuator feedback, an English native HMI and eleven alarm diagnoses. The original V1 ladder project is preserved for learning.
+
+![V2 native HMI](images/hmi-v2.png)
+
+## V2 upgrade
+
+The upgraded controller is available in **[ConveyorSorting_V2.project](plc/ConveyorSorting_V2.project)**. Open **HMI_V2** to operate it.
+
+![V2 architecture](images/v2-overview.svg)
+
+- Eight-box FIFO tracking with a separate transit timer for every slot.
+- Timed sorting strokes with automatic simulated feedback or a manual feedback input.
+- Eleven first-cause alarm codes, recent alarm-code history, and recovery guidance.
+- Separate admission, discharge, cancellation, and in-flight counts with accounting checks.
+- English HMI with queue states, route outputs, timer adjustment, and input simulation.
+- Readable ST source and an executable CODESYS simulation test script.
+
+See the **[V2 operation and learning guide](docs/v2-guide.md)**, **[I/O list](docs/io-list.csv)**, **[project report](docs/project-report.md)**, and **[V2 test results](docs/v2-test-results.md)**. The sections below document the original V1 single-box ladder project, which is preserved for learning and comparison.
+
+## V1: Single-box ladder project
 
 ![System overview](images/system-overview.svg)
 

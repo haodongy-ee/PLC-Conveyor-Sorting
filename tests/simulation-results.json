@@ -1,0 +1,401 @@
+[
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Initial state stopped, empty and balanced"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Start seal-in"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Stop command"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Held entry counts only once"
+  }, 
+  {
+    "detail": "List[str](['TRUE', 'FALSE', 'UINT#0', 'TRUE'])", 
+    "pass": true, 
+    "test": "Correct route selected: high"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Stroke ends and outputs turn off"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Successful discharge accounting"
+  }, 
+  {
+    "detail": "List[str](['FALSE', 'TRUE', 'UINT#0', 'TRUE'])", 
+    "pass": true, 
+    "test": "Correct route selected: low"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Stroke ends and outputs turn off"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Low-box count and total"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Three boxes tracked concurrently"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Count reset blocked while running/nonempty"
+  }, 
+  {
+    "detail": "List[str](['TRUE', 'FALSE', 'UINT#0', 'TRUE'])", 
+    "pass": true, 
+    "test": "Correct route selected: high"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Stroke ends and outputs turn off"
+  }, 
+  {
+    "detail": "List[str](['FALSE', 'TRUE', 'UINT#0', 'TRUE'])", 
+    "pass": true, 
+    "test": "Correct route selected: low"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Stroke ends and outputs turn off"
+  }, 
+  {
+    "detail": "List[str](['TRUE', 'FALSE', 'UINT#0', 'TRUE'])", 
+    "pass": true, 
+    "test": "Correct route selected: high"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Stroke ends and outputs turn off"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Mixed FIFO discharge preserves category and balance"
+  }, 
+  {
+    "detail": "List[str](['TRUE', 'FALSE', 'UINT#0', 'TRUE'])", 
+    "pass": true, 
+    "test": "Correct route selected: high"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Stroke ends and outputs turn off"
+  }, 
+  {
+    "detail": "List[str](['FALSE', 'TRUE', 'UINT#0', 'TRUE'])", 
+    "pass": true, 
+    "test": "Correct route selected: low"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Stroke ends and outputs turn off"
+  }, 
+  {
+    "detail": "List[str](['TRUE', 'FALSE', 'UINT#0', 'TRUE'])", 
+    "pass": true, 
+    "test": "Correct route selected: high"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Stroke ends and outputs turn off"
+  }, 
+  {
+    "detail": "List[str](['FALSE', 'TRUE', 'UINT#0', 'TRUE'])", 
+    "pass": true, 
+    "test": "Correct route selected: low"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Stroke ends and outputs turn off"
+  }, 
+  {
+    "detail": "List[str](['TRUE', 'FALSE', 'UINT#0', 'TRUE'])", 
+    "pass": true, 
+    "test": "Correct route selected: high"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Stroke ends and outputs turn off"
+  }, 
+  {
+    "detail": "List[str](['FALSE', 'TRUE', 'UINT#0', 'TRUE'])", 
+    "pass": true, 
+    "test": "Correct route selected: low"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Stroke ends and outputs turn off"
+  }, 
+  {
+    "detail": "List[str](['TRUE', 'FALSE', 'UINT#0', 'TRUE'])", 
+    "pass": true, 
+    "test": "Correct route selected: high"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Stroke ends and outputs turn off"
+  }, 
+  {
+    "detail": "List[str](['FALSE', 'TRUE', 'UINT#0', 'TRUE'])", 
+    "pass": true, 
+    "test": "Correct route selected: low"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Stroke ends and outputs turn off"
+  }, 
+  {
+    "detail": "List[str](['TRUE', 'FALSE', 'UINT#0', 'TRUE'])", 
+    "pass": true, 
+    "test": "Correct route selected: high"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Stroke ends and outputs turn off"
+  }, 
+  {
+    "detail": "List[str](['FALSE', 'TRUE', 'UINT#0', 'TRUE'])", 
+    "pass": true, 
+    "test": "Correct route selected: low"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Stroke ends and outputs turn off"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Ring buffer wraparound"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Eight-box capacity"
+  }, 
+  {
+    "detail": "actual=11", 
+    "pass": true, 
+    "test": "Ninth box rejected with queue-full alarm"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Fault stops motor and both routes"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Overflow does not change admission count"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Start blocked by latched fault"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Reset blocked with active entry sensor"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Reset aborts queued boxes exactly once"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Repeated reset cannot double count aborts"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Reset does not restart motor"
+  }, 
+  {
+    "detail": "actual=7", 
+    "pass": true, 
+    "test": "Unsolicited exit alarm"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Fault stops motor and both routes"
+  }, 
+  {
+    "detail": "actual=7", 
+    "pass": true, 
+    "test": "Exit before sorting alarm"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Fault stops motor and both routes"
+  }, 
+  {
+    "detail": "actual=6", 
+    "pass": true, 
+    "test": "Unsolicited sort alarm"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Fault stops motor and both routes"
+  }, 
+  {
+    "detail": "actual=6", 
+    "pass": true, 
+    "test": "Second sort event during active stroke"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Fault stops motor and both routes"
+  }, 
+  {
+    "detail": "actual=5", 
+    "pass": true, 
+    "test": "Missing actuator feedback timeout"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Fault stops motor and both routes"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Manual feedback completion"
+  }, 
+  {
+    "detail": "actual=6", 
+    "pass": true, 
+    "test": "Stuck feedback prevents a new stroke"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Fault stops motor and both routes"
+  }, 
+  {
+    "detail": "actual=2", 
+    "pass": true, 
+    "test": "EntrySensor sustained blockage"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Fault stops motor and both routes"
+  }, 
+  {
+    "detail": "actual=3", 
+    "pass": true, 
+    "test": "SortSensor sustained blockage"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Fault stops motor and both routes"
+  }, 
+  {
+    "detail": "actual=4", 
+    "pass": true, 
+    "test": "ExitSensor sustained blockage"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Fault stops motor and both routes"
+  }, 
+  {
+    "detail": "actual=1", 
+    "pass": true, 
+    "test": "Transit timer continues while motor is stopped"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Fault stops motor and both routes"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "First cause retained despite later blockage"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Alarm history records first cause"
+  }, 
+  {
+    "detail": "actual=9", 
+    "pass": true, 
+    "test": "Stop during stroke requires recovery"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Fault stops motor and both routes"
+  }, 
+  {
+    "detail": "actual=10", 
+    "pass": true, 
+    "test": "Sensor movement while stopped"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Fault stops motor and both routes"
+  }, 
+  {
+    "detail": "actual=8", 
+    "pass": true, 
+    "test": "Invalid parameter combination alarm"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Fault stops motor and both routes"
+  }, 
+  {
+    "detail": "", 
+    "pass": true, 
+    "test": "Final state safe and empty"
+  }, 
+  {
+    "summary": "ALL TESTS PASSED", 
+    "checks": 79
+  }
+]
